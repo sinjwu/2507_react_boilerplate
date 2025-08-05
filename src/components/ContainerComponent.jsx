@@ -10,9 +10,16 @@ const ContainerComponent = () => {
   const [users, setUsers] = useState([]);
   useEffect(() => console.log(users), [users]);
   useEffect(() => {
-    fetch("https://jsonplaceholder.typicode.com/users")
-      .then((res) => res.json())
-      .then((data) => setUsers(data));
+    const fetchUsers = async () => {
+      try {
+        const res = await fetch("https://jsonplaceholder.typicode.com/users");
+        const data = await res.json();
+        setUsers(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fetchUsers();
   }, []);
   return <UserList users={users} />;
 };
